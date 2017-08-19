@@ -8,11 +8,13 @@
 #}
 
 ###################################################################
-## Constant and Variable Declaration;
+## Constant, Variable, Invariable and Type Alias Declaration;
 ###################################################################
-const maxCount = 512           # Constant with initialization value;
-var count = 128                # Variable with implicit integer type;
-var message: string = "Hello"  # Variable with explicit string type;
+const maxCount = 512        # Constant with initialization value;
+var count = 128             # Variable with implicit integer type;
+var text: string = "Hello"  # Variable with explicit string type;
+invar message = text        # Invariable (immutable with the scope);
+type MyStringType = string  # Type aliasing;
 
 ###################################################################
 ## Numbers:
@@ -48,9 +50,10 @@ var html =
 # "enum" is a type that defines a set of symbols with associated
 # integer values. It can be used to represent states and flags.
 
+# State enum uses comma to separate entries:
 enum Direction
 {
-    East,  # State enum uses comma to separate entries;
+    East,
     West,
     South,
     North,
@@ -63,6 +66,19 @@ var dir2: Direction = $East
 # determined by the target enum types. In this case, the target type
 # is "Direction", so "$East" will be interpreted as "Direction::East".
 
+# Flag enum uses semi-colon to separate entries:
+enum RectSide
+{
+    East;
+    West;
+    South;
+    North;
+}
+var freeSides = $East + $West  # Flag enums are combinable;
+
+# Direction and RectSide can also be defined as:
+type Direction = enum<East,West,South,North>
+type RectSide  = enum<East;West;South;North>
 
 
 
