@@ -31,9 +31,9 @@ var cnum2: complex = 12.3C   # Complex number;
 ###################################################################
 ## Strings:
 ###################################################################
-var str  = "Hello"
-var text = @[]Verbatim text@[]
-var html =
+var astring  = "Hello"
+var verbatim = @[]Verbatim text@[]
+var html_source =
 @[html:123456]
 <body>
 <span name="test"></span>
@@ -74,11 +74,12 @@ enum RectSide
     South;
     North;
 }
-var freeSides = $East + $West  # Flag enums are combinable;
+var freeSides = $East + $West        # Flag enums are combinable;
+var freeSouth = $South in freeSides  # Flag checking;
 
 # Direction and RectSide can also be defined as:
-type Direction = enum<East,West,South,North>
-type RectSide  = enum<East;West;South;North>
+type Direction2 = enum<East,West,South,North>
+type RectSide2  = enum<East;West;South;North>
 
 
 
