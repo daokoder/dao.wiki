@@ -1,6 +1,8 @@
 # Learn X in Y minutes, Where X=Dao
 
 ```Nim
+# Learn X in Y minutes, Where X=Dao
+
 # A number sign starts a one-line comment;
 
 #{
@@ -16,6 +18,8 @@ var text: string = "Hello"  # Variable with explicit string type;
 invar message = text        # Invariable (immutable with the scope);
 type MyStringType = string  # Type aliasing;
 
+io.writeln( maxCount, count, text, message, MyStringType )
+
 ###################################################################
 ## Numbers:
 ###################################################################
@@ -27,6 +31,13 @@ var fnum1: float   = 123.45  # Floating pointer number;
 var fnum2: float   = 12E-3   # Float in scientific format;
 var cnum1: complex = 123C    # Complex number;
 var cnum2: complex = 12.3C   # Complex number;
+
+bnum1 = bnum1 and bnum2;
+inum1 += inum2 % 128;  # Modulo;
+fnum1 -= fnum2 * inum1;
+cnum1 += cnum2 / fnum2;
+
+io.writeln( bnum1, inum1, fnum1, cnum1 )
 
 ###################################################################
 ## Strings:
@@ -41,8 +52,10 @@ var html_source =
 @[html:123456]
 # Verbatim text can be included in Dao source code with
 # a pair of special quotation strings "@[delimiter]".
-# As long as "delimiter" does not appear in the text body,
+# As long as "@[delimiter]" does not appear in the text body,
 # any character can be used in the text.
+
+io.writeln( astring + verbatim )
 
 ###################################################################
 ## Enum Symbols
@@ -81,6 +94,43 @@ var freeSouth = $South in freeSides  # Flag checking;
 type Direction2 = enum<East,West,South,North>
 type RectSide2  = enum<East;West;South;North>
 
+io.writeln( dir1, freeSides, freeSouth, Direction2.East, RectSide2.East )
+
+###################################################################
+## Numeric Arrays
+###################################################################
+var vec1 = [1, 2, 3]    # array<int> vector (1x3 matrix);
+var vec2 = [1.0; 2; 3]  # array<float> transposed vector (3x1 matrix);
+
+var mat1 = [1.0, 2; 3, 4]         # array<float> 2x2 matrix;
+var mat2 = [ [1, 2], [3, 4] ]     # 2x2 matrix
+var mat3 = array{ 1.0, 2; 3, 4 }  # 2x2 matrix
+
+mat2[0,:] += vec1[:2]  # Add vector to the first row (element-wise);
+mat3 += mat1 * mat2    # Element-wise operations;
+mat3 /= 5.0
+
+io.writeln( vec1 )
+io.writeln( vec2 )
+io.writeln( mat1 )
+io.writeln( mat2 )
+io.writeln( mat3 )
+
+###################################################################
+## Lists
+###################################################################
+var list1 = { 1, 2, 3 }        # list<int>
+var list2 = { 1.0, 2, 3 }      # list<float>
+var list3 = { 1 : 1 : 5 }      # list<int>: { 1, 2, 3, 4, 5 }
+var list4 = list{ 1 : 2 : 3 }  # list<int>: { 1, 3, 5 }
+
+list4.append( 100 )
+list4.push( 101, $front )
+list4.push( 102, $back )
+
+io.writeln( list1, list2 )
+io.writeln( list3, list4 )
+io.writeln( "Number of items:", %list4 )
 
 
 ```
