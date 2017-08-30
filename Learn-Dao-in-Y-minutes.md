@@ -1,6 +1,7 @@
 # Learn X in Y minutes, Where X=Dao
 
 ```Nim
+
 # Learn X in Y minutes, Where X=Dao
 
 # A number sign starts a one-line comment;
@@ -15,7 +16,7 @@
 const maxCount = 512        # Constant with initialization value;
 var count = 128             # Variable with implicit integer type;
 var text: string = "Hello"  # Variable with explicit string type;
-invar message = text        # Invariable (immutable with the scope);
+invar message = text        # Invariable (immutable within the scope);
 type MyStringType = string  # Type aliasing;
 
 io.writeln( maxCount, count, text, message, MyStringType )
@@ -131,6 +132,36 @@ list4.push( 102, $back )
 io.writeln( list1, list2 )
 io.writeln( list3, list4 )
 io.writeln( "Number of items:", %list4 )
+
+###################################################################
+## Maps
+###################################################################
+# A map with ordered keys can be created using "=>":
+var map1 = { => }
+var map2 = { "EE" => 5, "BB" => 2, "CC" => 3, "AA" => 1 } 
+
+# A hash map with unordered keys can be created using "->":
+var hash1 = { -> }
+var hash2 = { "EE" -> 5, "BB" -> 2, "CC" -> 3, "AA" -> 1 }
+
+# Alternative ways to enumerate maps and hash maps:
+var map3  = map{ "ABC" => 123, "DEF" => 456 }
+var hash3 = map{ "ABC" -> 123, "DEF" -> 456 }
+
+# With explicit type, the initializing float keys are
+# converted to integers automatically:
+var map4: map<int,string> = { 12.3 => "abc", 45.6 => "def" }
+
+io.writeln( %map1, %hash2, hash3, map4 )
+
+# Get value by key:
+var mapValue1 = map2["AA"]
+var mapValue2 = hash2["BB"]
+
+# Set value by key:
+hash2["CC"] = 33
+io.writeln( mapValue1, mapValue2, hash2 )
+
 
 
 ```
