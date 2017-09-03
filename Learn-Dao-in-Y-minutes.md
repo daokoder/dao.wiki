@@ -162,6 +162,81 @@ var mapValue2 = hash2["BB"]
 hash2["CC"] = 33
 io.writeln( mapValue1, mapValue2, hash2 )
 
+###################################################################
+## Tuples
+###################################################################
+var tup01 = ( 123, "abc" )          # Tuple with unnamed items;
+var tup02 = ( index = 123, "abc" )  # First item is named as "index";
+var tup03 = tuple{ 123, name = "abc" }
+
+io.writeln( tup01, tup02, tup03 )
+
+var tup11 : tuple<int,int> = (1, 2)
+var tup12 : tuple<index:int,name:string> = (123, "abc")
+var tup13 : tuple<int,int,...> = (1, 2, 3, "abc")
+
+io.writeln( tup11, tup12, tup13 )
+io.writeln( "number of items:", %tup13 )
+
+###################################################################
+## Operations
+###################################################################
+var fvalue1 = 234.5
+var fvalue2 = fvalue1 + 67       # Addition;
+var fvalue3 = fvalue2 - 89       # Subtraction;
+var fvalue4 = fvalue1 * fvalue2  # Multiplication;
+var fvalue5 = fvalue1 / fvalue2  # Division;
+var fvalue6 = fvalue1 % fvalue2  # Modulo;
+var fvalue7 = fvalue1 ** 1.5     # Power;
+# Same operations are supported for integers and arrays with integer
+# or float elements. Such operations on arrays are element-wise.
+
+var svalue1 = "abc"
+var svalue2 = svalue1 + "123"     # String Concatenation;
+var svalue3 = "/home/test" / abc  # Path Concatenation;
+
+var bvalue1 = fvalue1 == fvalue2  # Equal;
+var bvalue2 = fvalue2 != fvalue3  # Not Equal;
+var bvalue3 = fvalue3 <  fvalue4  # Less Than;
+var bvalue4 = fvalue3 >  fvalue4  # Greater Than;
+var bvalue5 = fvalue4 <= fvalue5  # No Greater Than;
+var bvalue6 = fvalue4 >= fvalue5  # No Less Than;
+
+var bvalue7  = bvalue1 && bvalue2   # And;
+var bvalue8  = bvalue3 || bvalue4   # Or;
+var bvalue9  = ! bvalue5            # Not;
+var bvalue10 = bvalue1 and bvalue2  # And;
+var bvalue11 = bvalue3 or bvalue4   # Or;
+var bvalue12 = not bvalue5          # Not;
+
+var ivalue1 = 12
+var ivalue2 = ivalue1 & 34       # Bitwise And;
+var ivalue3 = ivalue2 | 56       # Bitwise Or;
+var ivalue4 = ivalue2 ^ ivalue3  # Bitwise Xor;
+var ivalue5 = ivalue3 << 3       # Bitwise left shift;
+var ivalue6 = ivalue3 >> 3       # Bitwise right shift;
+
+svalue2 += "xyz"   # String Concatenation Assignment;
+svalue3 /= "def"   # Path Concatenation Assignment;
+
+fvalue2 += fvalue1   # Addition Assignment;
+fvalue3 -= fvalue1   # Subtraction Assignment;
+fvalue4 *= fvalue2   # Multiplication Assignment;
+fvalue5 /= fvalue3   # Division Assignment;
+fvalue6 %= fvalue4   # Modulo Assignment
+
+ivalue2 &= ivalue1   # Bitwise And Assignment;
+ivalue3 |= ivalue1   # Bitwise Or Assignment;
+ivalue4 ^= ivalue2   # Bitwise Xor Assignment;
+
+ivalue3 = (int) fvalue2   # Conversion to int;
+fvalue4 = (float) "78.9"  # Conversion to float;
+
+ivalue4 = % svalue3  # Length of string;
+# The length/size operator can also be applied to
+# arrays, lists, maps and tuples;
+
+
 
 
 ```
