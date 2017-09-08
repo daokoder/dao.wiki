@@ -192,8 +192,8 @@ var fvalue7 = fvalue1 ** 1.5     # Power;
 # or float elements. Such operations on arrays are element-wise.
 
 var svalue1 = "abc"
-var svalue2 = svalue1 + "123"     # String Concatenation;
-var svalue3 = "/home/test" / abc  # Path Concatenation;
+var svalue2 = svalue1 + "123"         # String Concatenation;
+var svalue3 = "/home/test" / svalue1  # Path Concatenation;
 
 var bvalue1 = fvalue1 == fvalue2  # Equal;
 var bvalue2 = fvalue2 != fvalue3  # Not Equal;
@@ -236,7 +236,60 @@ ivalue4 = % svalue3  # Length of string;
 # The length/size operator can also be applied to
 # arrays, lists, maps and tuples;
 
+###################################################################
+## Control Constructs
+###################################################################
+# If conditional control:
+if( fvalue7 < 10 ){
+    io.writeln( "Value less than 10" );
+}else if( fvalue7 < 100 ){
+    io.writeln( "Value less than 100" );
+}else{
+    io.writeln( "Value no less than 100" );
+}
 
+# Range for loop control (by step of 1):
+for(var i = 0 : 5 ){
+    io.writeln( "Range for looping:", i )
+}
+# Range for loop control (by step of 2):
+for(var i = 0 : 2 : 5 ){
+    io.writeln( "Range for looping:", i )
+}
+# List iteration for loop:
+for(var i in { 1, 2, 3 } ){
+    io.writeln( "For-in looping:", i )
+}
+# C-style for loop;
+for(var i=0; i<5; ++i){
+    io.writeln( "C-style for looping:", i )
+}
+
+# While loop:
+var step = 0
+while( step < 5 ){
+    io.writeln( "While looping:", step );
+    step += 2;
+}
+
+# Do-While loop:
+do {
+    step += 1;
+    io.writeln( "Do-while looping:", step )
+} while( step < 9 )
+
+# Switch-case:
+switch( bvalue1 ){
+case true : io.writeln( "Value is true" );
+case false: io.writeln( "Value is false" );
+}
+
+switch( dir1 ){
+case $East : io.writeln( "Direction is east" );
+case $West : io.writeln( "Direction is west" );
+case $South: io.writeln( "Direction is south" );
+case $North: io.writeln( "Direction is north" );
+}
 
 
 ```
